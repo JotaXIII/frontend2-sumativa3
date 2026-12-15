@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: #101311;
+  color: #f2f5ec;
+  color-scheme: dark;
+  font-synthesis: none;
+  --accent: #d4fc69;
+  --muted: #b6c0b3;
+  --surface: #1b211c;
+  --border: #39433a;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.site-header { border-bottom: 1px solid var(--border); }
+.site-bar, main { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+.site-bar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { color: inherit; font-size: 2rem; font-weight: 700; letter-spacing: -.07em; text-decoration: none; }
+.brand span { color: var(--accent); }
+nav { display: flex; gap: clamp(12px, 4vw, 30px); }
+nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+nav a[aria-current] { color: var(--accent); }
+nav a:hover { text-decoration: underline; }
+main { padding-block: 34px 56px; }
+.hero {
+  display: grid;
+  align-content: end;
+  min-height: clamp(165px, 31vw, 270px);
+  padding: clamp(20px, 5vw, 48px);
+  border: 1px solid #46563b;
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 34px, #d4fc6920 35px 36px) right / 46% 100% no-repeat,
+    linear-gradient(110deg, #263831, #506530);
+  margin-bottom: 36px;
+}
+.hero p { margin: 12px 0 0; color: var(--accent); font-weight: 700; }
+h1, h2, h3 { margin: 0; }
+h1 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(2.3rem, 9vw, 5.5rem); line-height: .98; font-weight: 700; }
+h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); }
+h3 { font-size: 1.65rem; letter-spacing: -.035em; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+label { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+select { min-height: 42px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
+.card, .detail-card, .notice { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.card { min-height: 178px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px; gap: 14px; }
+.card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; color: var(--muted); font-size: .875rem; }
+.category { display: inline-block; background: #3b4a29; color: #e2ff9d; padding: 4px 10px; border-radius: 99px; font-size: .85rem; font-weight: 700; }
+.category[data-category='Cardio'] { background: #573c31; color: #ffd4bc; }
+.category[data-category='Movilidad'] { background: #294541; color: #a6efe4; }
+.card-link { margin-top: auto; font-weight: 600; }
+.progress { margin: 0; color: var(--muted); }
+.detail { max-width: 760px; margin-inline: auto; }
+.back { display: inline-block; margin-bottom: 18px; }
+.detail-card, .notice { padding: clamp(18px, 4vw, 36px); }
+.detail h1 { margin-top: 10px; font-size: clamp(2.8rem, 8vw, 4.7rem); }
+.detail-meta { color: var(--muted); margin-bottom: 30px; }
+.exercises { list-style: none; margin: 12px 0 23px; padding: 0; }
+.exercises li { display: flex; justify-content: space-between; gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--border); }
+.exercises strong { white-space: nowrap; }
+.plan-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+button { font: inherit; font-weight: 700; background: var(--accent); color: #141a0b; border: 1px solid transparent; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+button:hover { background: #e6ff9b; }
+button.secondary { color: inherit; border-color: var(--border); background: transparent; }
+button.secondary:hover { background: #30392f; }
+.notice h1 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 16px; }
+.notice p { margin-top: 0; }
+
+@media (max-width: 380px) {
+  .site-bar, main { width: calc(100% - 28px); }
+  nav { font-size: .875rem; }
+}
